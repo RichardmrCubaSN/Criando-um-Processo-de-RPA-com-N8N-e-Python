@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empresas de TI - Base para RPA & N8N</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f4f7f9;
+      color: #2c3e50;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 2rem;
+    }
+    header {
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #e9ecef;
+      padding-bottom: 1rem;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      color: #1a252f;
+    }
+    header p {
+      color: #5c6bc0;
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    thead {
+      background-color: #1e88e5;
+      color: #ffffff;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #f9fbfd;
+    }
+    tbody tr:hover {
+      background-color: #eef5fc;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .badge-software { background-color: #1e88e5; }
+    .badge-celular { background-color: #43a047; }
+    .badge-computadores { background-color: #fb8c00; }
+    .badge-automacao { background-color: #8e24aa; }
+    .badge-projetos { background-color: #d81b60; }
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #7f8c8d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Base de Empresas do Setor de TI</h1>
+      <p>Dados fictícios (20 empresas) para extração via RPA (Python + BeautifulSoup) e orquestração no N8N.</p>
+    </header>
+
+    <div class="table-wrapper">
+      <table id="tabela-empresas">
+        <thead>
+          <tr>
+            <th>Nome da Empresa</th>
+            <th>Cidade</th>
+            <th>E-mail</th>
+            <th>Capital de Giro</th>
+            <th>Área de TI</th>
+            <th>Data de Fundação</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>TechNova Soluções</td>
+              <td>São Paulo - SP</td>
+              <td>contato@technova.com.br</td>
+              <td>R$ 450.000,00</td>
+              <td><span class="badge badge-software">Software</span></td>
+              <td>14/03/2018</td>
+            </tr>
+            <tr>
+              <td>CelularMax Assistência</td>
+              <td>Palmeira dos Índios - AL</td>
+              <td>vendas@celularmax.com.br</td>
+              <td>R$ 85.000,00</td>
+              <td><span class="badge badge-celular">Celular</span></td>
+              <td>22/07/2020</td>
+            </tr>
+            <tr>
+              <td>ByteCore Sistemas</td>
+              <td>Campinas - SP</td>
+              <td>comercial@bytecore.com.br</td>
+              <td>R$ 620.000,00</td>
+              <td><span class="badge badge-software">Software</span></td>
+              <td>05/11/2016</td>
+            </tr>
+            <tr>
+              <td>AutoFlow Robótica</td>
+              <td>Curitiba - PR</td>
+              <td>engenharia@autoflow.com.br</td>
+              <td>R$ 890.000,00</td>
+              <td><span class="badge badge-automacao">Automação</span></td>
+              <td>10/01/2019</td>
+            </tr>
+            <tr>
+              <td>MegaPC Hardware</td>
+              <td>Recife - PE</td>
+              <td>suporte@megapc.com.br</td>
+              <td>R$ 310.000,00</td>
+              <td><span class="badge badge-computadores">Computadores</span></td>
+              <td>30/08/2015</td>
+            </tr>
+            <tr>
+              <td>ConectaProjetos TI</td>
+              <td>Belo Horizonte - MG</td>
+              <td>projetos@conectati.com.br</td>
+              <td>R$ 540.000,00</td>
+              <td><span class="badge badge-projetos">Projetos</span></td>
+              <td>19/04/2017</td>
+            </tr>
+            <tr>
+              <td>SmartFix Mobile</td>
+              <td>Maceió - AL</td>
+              <td>atendimento@smartfix.com.br</td>
+              <td>R$ 95.000,00</td>
+              <td><span class="badge badge-celular">Celular</span></td>
+              <td>12/09/2021</td>
+            </tr>
+            <tr>
+              <td>InovaCode Labs</td>
+              <td>Florianópolis - SC</td>
+              <td>oi@inovacode.com.br</td>
+              <td>R$ 750.000,00</td>
+              <td><span class="badge badge-software">Software</span></td>
+              <td>03/02/2019</td>
+            </tr>
+            <tr>
+              <td>DataDrive Computadores</td>
+              <td>Porto Alegre - RS</td>
+              <td>vendas@datadrive.com.br</td>
+              <td>R$ 280.000,00</td>
+              <td><span class="badge badge-computadores">Computadores</span></td>
+              <td>27/06/2014</td>
+            </tr>
+            <tr>
+              <td>SyncAutomação Industrial</td>
+              <td>Joinville - SC</td>
+              <td>contato@syncautomacao.com.br</td>
+              <td>R$ 1.200.000,00</td>
+              <td><span class="badge badge-automacao">Automação</span></td>
+              <td>15/10/2012</td>
+            </tr>
+            <tr>
+              <td>AgilePlan Consultoria</td>
+              <td>Brasília - DF</td>
+              <td>contato@agileplan.com.br</td>
+              <td>R$ 410.000,00</td>
+              <td><span class="badge badge-projetos">Projetos</span></td>
+              <td>08/05/2018</td>
+            </tr>
+            <tr>
+              <td>PhoneTech Brasil</td>
+              <td>Salvador - BA</td>
+              <td>comercial@phonetech.com.br</td>
+              <td>R$ 150.000,00</td>
+              <td><span class="badge badge-celular">Celular</span></td>
+              <td>21/12/2020</td>
+            </tr>
+            <tr>
+              <td>CloudPeak Software</td>
+              <td>São José dos Campos - SP</td>
+              <td>suporte@cloudpeak.com.br</td>
+              <td>R$ 980.000,00</td>
+              <td><span class="badge badge-software">Software</span></td>
+              <td>11/03/2017</td>
+            </tr>
+            <tr>
+              <td>HardWork Estações</td>
+              <td>Goiânia - GO</td>
+              <td>vendas@hardworkpc.com.br</td>
+              <td>R$ 230.000,00</td>
+              <td><span class="badge badge-computadores">Computadores</span></td>
+              <td>04/07/2019</td>
+            </tr>
+            <tr>
+              <td>BotMaster Processos</td>
+              <td>Ribeirão Preto - SP</td>
+              <td>rpa@botmaster.com.br</td>
+              <td>R$ 520.000,00</td>
+              <td><span class="badge badge-automacao">Automação</span></td>
+              <td>18/01/2021</td>
+            </tr>
+            <tr>
+              <td>PMO Digital Tech</td>
+              <td>Fortaleza - CE</td>
+              <td>diretoria@pmodigital.com.br</td>
+              <td>R$ 360.000,00</td>
+              <td><span class="badge badge-projetos">Projetos</span></td>
+              <td>25/09/2016</td>
+            </tr>
+            <tr>
+              <td>ChipCell Reparos</td>
+              <td>Aracaju - SE</td>
+              <td>orcamento@chipcell.com.br</td>
+              <td>R$ 65.000,00</td>
+              <td><span class="badge badge-celular">Celular</span></td>
+              <td>14/02/2022</td>
+            </tr>
+            <tr>
+              <td>DevPulse Sistemas</td>
+              <td>Natal - RN</td>
+              <td>contato@devpulse.com.br</td>
+              <td>R$ 480.000,00</td>
+              <td><span class="badge badge-software">Software</span></td>
+              <td>09/11/2018</td>
+            </tr>
+            <tr>
+              <td>UltraRig Informática</td>
+              <td>Manaus - AM</td>
+              <td>loja@ultrarig.com.br</td>
+              <td>R$ 190.000,00</td>
+              <td><span class="badge badge-computadores">Computadores</span></td>
+              <td>16/08/2017</td>
+            </tr>
+            <tr>
+              <td>SmartLine Automação</td>
+              <td>Vitória - ES</td>
+              <td>projetos@smartline.com.br</td>
+              <td>R$ 670.000,00</td>
+              <td><span class="badge badge-automacao">Automação</span></td>
+              <td>29/04/2020</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      Projeto educacional • Assistente de Empresas de TI com RPA, N8N e IA Generativa
+    </footer>
+  </div>
+</body>
+</html>

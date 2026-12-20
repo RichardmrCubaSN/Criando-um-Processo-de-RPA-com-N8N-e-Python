@@ -1,0 +1,76 @@
+{
+  "name": "Assistente de Empresas de TI - RPA + N8N",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "empresas-ti",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Webhook (Entrada)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://SEU_USUARIO.github.io/assistente-empresas-ti-rpa-n8n/data.csv",
+        "options": {}
+      },
+      "id": "node-http-csv",
+      "name": "Ler Soluções (CSV)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Recebe lista de empresas do Webhook e cruza com o CSV de soluções\nconst webhookData = $('Webhook (Entrada)').first().json.body || $('Webhook (Entrada)').first().json;\nconst empresas = webhookData.empresas || [];\n\nconst csvText = $input.first().json.data || $input.first().json;\nconst linhasCsv = typeof csvText === 'string' ? csvText.trim().split('\\n').slice(1) : [];\n\nconst solucoesPorArea = {};\nfor (const linha of linhasCsv) {\n  const [area_ti, solucao_recomendada, descricao, faixa_investimento_sugerida, beneficio_principal] = linha.split(',');\n  if (area_ti) {\n    solucoesPorArea[area_ti.trim()] = {\n      solucao_recomendada: solucao_recomendada?.trim(),\n      descricao: descricao?.trim(),\n      faixa_investimento_sugerida: faixa_investimento_sugerida?.trim(),\n      beneficio_principal: beneficio_principal?.trim()\n    };\n  }\n}\n\nconst resultados = empresas.map(emp => {\n  const sol = solucoesPorArea[emp.area_ti] || {\n    solucao_recomendada: 'Consultoria Especializada em TI',\n    descricao: 'Diagnóstico personalizado para crescimento tecnológico',\n    faixa_investimento_sugerida: 'Sob consulta',\n    beneficio_principal: 'Otimização de processos e resultados'\n  };\n\n  const mensagem = `Olá, equipe da ${emp.nome_empresa} (${emp.cidade})!\\n\\n` +\n    `Vimos que vocês atuam na área de ${emp.area_ti} desde ${emp.data_fundacao} e contam com um capital de giro de ${emp.capital_giro}.\\n` +\n    `Para apoiar o crescimento da sua empresa, recomendamos a solução: **${sol.solucao_recomendada}**.\\n` +\n    `• Como ajuda: ${sol.descricao}\\n` +\n    `• Benefício principal: ${sol.beneficio_principal}\\n` +\n    `• Investimento sugerido: ${sol.faixa_investimento_sugerida}\\n\\n` +\n    `Vamos agendar uma conversa rápida pelo e-mail ${emp.email}?`;\n\n  return {\n    json: {\n      ...emp,\n      ...sol,\n      mensagem_personalizada: mensagem\n    }\n  };\n});\n\nreturn resultados;"
+      },
+      "id": "node-code-cruzar",
+      "name": "Cruzar Dados e Gerar Mensagem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook (Entrada)": {
+      "main": [
+        [
+          {
+            "node": "Ler Soluções (CSV)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler Soluções (CSV)": {
+      "main": [
+        [
+          {
+            "node": "Cruzar Dados e Gerar Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
